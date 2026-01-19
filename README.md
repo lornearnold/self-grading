@@ -9,10 +9,22 @@ Use this script to compare student self-graded scores to instructor scores and e
 ## Instructions
 
 ### Set up a new course
-1. Run this script with no arguments. It will prompt you to create a default configuration file.
-2. Obtain a Canvas API key and enter it in the `api_key` field.
-3. Replace `canvas_url` with your institution's Canvas web address.
-4. Change the other options if desired.
+1. Run this script with no arguments. It will prompt you to create a default configuration file (`config.json`).
+2. Obtain a Canvas API key and set it as an environment variable `CANVAS_KEY`.
+3. Set the `CANVAS_URL` environment variable to your institution's Canvas web address.
+4. Edit `config.json` to set your `course_id` and adjust other options if desired.
+
+## CLI Arguments
+
+| Argument | Short | Description |
+|----------|-------|-------------|
+| `--course_id` | `-c` | Canvas course ID |
+| `--assignment_id` | `-a` | Canvas assignment ID |
+| `--check_problem` | `-p` | Check Problem name (e.g. "Problem 3") |
+| `--fetch` | `-f` | Fetch scores from Canvas |
+| `--upload` | `-u` | Upload scores to Canvas |
+| `--overwrite` | `-o` | Overwrite existing instructor scores |
+| `--verbose` | `-v` | Enable verbose output |
 
 ### Create an assignment
 1. Assign homework on Canvas: Create a Canvas assignment with the suffix `submission_suffix`, e.g. "Homework 3 - submit your work". This is the assignment students will use to submit their homework and for you to grade the "check problem". Move this assignment to an Assignment Group worth 0% of the final grade, or select the option "Do not count this assignment towards the final grade" in Canvas.
